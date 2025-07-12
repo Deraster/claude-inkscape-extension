@@ -1,0 +1,93 @@
+{
+  "dxt_version": "0.1",
+  "name": "inkscape-tools",
+  "display_name": "Inkscape Vector Graphics Tools",
+  "version": "1.0.0",
+  "description": "Convert images to SVG, create text-based graphics, and perform vector operations using Inkscape CLI",
+  "long_description": "A comprehensive MCP server that provides natural language access to Inkscape's powerful vector graphics capabilities. Convert PNG images to clean SVG vectors, generate SVG graphics with embedded text, resize and manipulate vector files, and more. Perfect for designers, developers, and anyone working with vector graphics who wants to leverage AI assistance for their workflow.",
+  "author": {
+    "name": "PowerUpSkills",
+    "email": "jaydee.powerupskills@gmail.com",
+    "url": "https://github.com/PowerUpSkills"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PowerUpSkills/claude-inkscape-extension"
+  },
+  "homepage": "https://github.com/PowerUpSkills/claude-inkscape-extension",
+  "documentation": "https://github.com/PowerUpSkills/claude-inkscape-extension#readme",
+  "support": "https://github.com/PowerUpSkills/claude-inkscape-extension/issues",
+  "icon": "assets/icon.png",
+  "screenshots": [
+    "assets/screenshots/png-to-svg-conversion.png",
+    "assets/screenshots/text-svg-generation.png"
+  ],
+  "server": {
+    "type": "python",
+    "entry_point": "server/main.py",
+    "mcp_config": {
+      "command": "python",
+      "args": ["${__dirname}/server/main.py"],
+      "env": {
+        "INKSCAPE_PATH": "${user_config.inkscape_path}",
+        "WORKING_DIRECTORY": "${user_config.working_directory}",
+        "LOG_LEVEL": "${user_config.log_level}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "convert_png_to_svg",
+      "description": "Convert PNG images to clean SVG vector format using Inkscape"
+    },
+    {
+      "name": "create_text_svg",
+      "description": "Generate SVG files with custom text content and styling"
+    },
+    {
+      "name": "resize_svg",
+      "description": "Resize SVG files to specified dimensions while maintaining quality"
+    },
+    {
+      "name": "get_svg_info",
+      "description": "Extract information about SVG files including dimensions and elements"
+    },
+    {
+      "name": "optimize_svg",
+      "description": "Optimize SVG files for smaller file size and better performance"
+    }
+  ],
+  "keywords": ["inkscape", "svg", "vector", "graphics", "conversion", "design", "image"],
+  "license": "MIT",
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "python": ">=3.8.0"
+    }
+  },
+  "user_config": {
+    "inkscape_path": {
+      "type": "string",
+      "title": "Inkscape Executable Path",
+      "description": "Path to the Inkscape executable (leave empty for auto-detection)",
+      "required": false,
+      "default": ""
+    },
+    "working_directory": {
+      "type": "directory",
+      "title": "Working Directory",
+      "description": "Directory where temporary files and outputs will be stored",
+      "required": true,
+      "default": "${HOME}/Desktop"
+    },
+    "log_level": {
+      "type": "string",
+      "title": "Log Level",
+      "description": "Logging verbosity level",
+      "required": false,
+      "default": "INFO",
+      "enum": ["DEBUG", "INFO", "WARNING", "ERROR"]
+    }
+  }
+}
