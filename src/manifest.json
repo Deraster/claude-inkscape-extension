@@ -84,10 +84,9 @@
     "log_level": {
       "type": "string",
       "title": "Log Level",
-      "description": "Logging verbosity level",
+      "description": "Logging verbosity level (allowed values: DEBUG, INFO, WARNING, ERROR)",
       "required": false,
-      "default": "INFO",
-      "enum": ["DEBUG", "INFO", "WARNING", "ERROR"]
+      "default": "INFO"
     }
   }
 }
