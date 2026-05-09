@@ -17,7 +17,7 @@ def test_dxt_file_structure():
     """Test that the .dxt file has the correct structure."""
     print("🔍 Testing .dxt file structure...")
     
-    dxt_file = Path("dist/inkscape-tools-1.0.0.dxt")
+    dxt_file = Path("dist/inkscape-tools-1.0.1.dxt")
     if not dxt_file.exists():
         print("❌ .dxt file not found. Run 'python build.py' first.")
         return False
@@ -220,7 +220,8 @@ async def main():
         print("\n📦 To install in Claude Desktop:")
         print("   1. Open Claude Desktop")
         print("   2. Go to Settings → Extensions")
-        print("   3. Drag dist/inkscape-tools-1.0.0.dxt into the Extensions window")
+        print("   3. In Claude Desktop: Settings -> Extensions -> Advanced Settings -> Install Extension")
+        print("      and select dist/inkscape-tools-1.0.1.dxt")
         print("   4. Click 'Install' and configure your settings")
         return True
     else:

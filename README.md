@@ -24,12 +24,14 @@ A powerful Claude Desktop extension that provides natural language access to Ink
 
 ### Installation
 
-1. **Download the Extension**: Get the latest `.dxt` file from the [Releases](https://github.com/PowerUpSkills/claude-inkscape-extension/releases) page
+1. **Download the Extension**: Get the latest `.dxt` file from the [dist/](dist/) folder
 2. **Install in Claude Desktop**:
    - Open Claude Desktop
-   - Go to Settings → Extensions
-   - Drag and drop the `.dxt` file into the Extensions window
+   - Go to **Settings → Extensions → Advanced Settings → Install Extension**
+   - Select the downloaded `.dxt` file in the file picker
    - Click "Install" when prompted
+
+   > **Note:** Earlier versions of Claude Desktop supported drag-and-drop installation. This has been replaced by the dedicated *Install Extension* dialog under Advanced Settings.
 3. **Configure the Extension**:
    - Set your working directory (where files will be saved)
    - Optionally specify a custom Inkscape path if auto-detection fails
@@ -176,7 +178,7 @@ For better PNG to SVG conversion results:
    ```
 
 4. **Install for Testing**:
-   Drag the generated `.dxt` file from the `dist/` directory into Claude Desktop.
+   In Claude Desktop, open **Settings → Extensions → Advanced Settings → Install Extension** and select the generated `.dxt` file from the `dist/` directory.
 
 ### Project Structure
 
@@ -234,7 +236,18 @@ Watch how to install and use the extension for common tasks:
 
 ## 🔄 Version History
 
-### v1.0.0 (Current)
+### v1.0.1 (Current)
+Bug-fix release that makes the extension installable and runnable on a stock Claude Desktop + Windows setup.
+
+- **Manifest:** Removed the unsupported `enum` field from `user_config.log_level`. Claude Desktop's manifest validator rejected the preview with *"Invalid manifest: user_config: Unrecognized key(s) in object: 'enum'"*. Allowed values are now documented in the field description.
+- **Build:** Dropped `--no-deps` from `pip install`, so transitive dependencies of `mcp` (`anyio`, `pydantic`, `httpx`, `starlette`, `pywin32`, …) are now bundled into `server/lib/`. Without this the server crashed at startup with `ModuleNotFoundError: No module named 'anyio'`.
+- **Build:** Trimmed `server/requirements.txt` to actual runtime dependencies — `pytest`, `pytest-asyncio` and the unused `pathlib2` no longer ship inside the DXT.
+- **Build:** Replaced trailing emoji `print()` calls in `build.py main()` that raised `UnicodeEncodeError` on a default Windows cp1252 console after an otherwise successful build.
+- **Server:** `main.py` now calls `site.addsitedir(server/lib)` at startup so the `pywin32.pth` shipped inside `pywin32` is processed and the `win32/lib` and `pywin32_system32` sub-paths are registered. Without this, importing `pywintypes` (a transitive Windows-only dep of `mcp`) failed.
+- **Server:** Replaced the now-removed `description=` argument to `FastMCP(...)` with `instructions=` (the equivalent field in the current `mcp` SDK).
+- **Docs:** Updated install instructions for the current Claude Desktop UI (drag-and-drop has been replaced by *Settings → Extensions → Advanced Settings → Install Extension*) and corrected the "Download the Extension" link to point at the `dist/` folder.
+
+### v1.0.0
 - Initial release
 - PNG to SVG conversion with multiple tracing modes
 - Text-based SVG generation

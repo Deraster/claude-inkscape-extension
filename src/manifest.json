@@ -2,7 +2,7 @@
   "dxt_version": "0.1",
   "name": "inkscape-tools",
   "display_name": "Inkscape Vector Graphics Tools",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Convert images to SVG, create text-based graphics, and perform vector operations using Inkscape CLI",
   "long_description": "A comprehensive MCP server that provides natural language access to Inkscape's powerful vector graphics capabilities. Convert PNG images to clean SVG vectors, generate SVG graphics with embedded text, resize and manipulate vector files, and more. Perfect for designers, developers, and anyone working with vector graphics who wants to leverage AI assistance for their workflow.",
   "author": {
