@@ -10,11 +10,20 @@ and various vector manipulation operations.
 import asyncio
 import logging
 import os
+import site
 import sys
 from pathlib import Path
 
-# Add the server directory to Python path for imports
-sys.path.insert(0, str(Path(__file__).parent))
+# Make the bundled dependencies in server/lib/ importable.
+# site.addsitedir() processes any .pth files (e.g. pywin32.pth, which registers
+# win32/lib and pywin32_system32 sub-paths required by pywintypes); the manual
+# sys.path.insert calls then ensure bundled packages win over the user's
+# site-packages.
+_server_dir = Path(__file__).parent
+_lib_dir = _server_dir / "lib"
+site.addsitedir(str(_lib_dir))
+sys.path.insert(0, str(_server_dir))
+sys.path.insert(0, str(_lib_dir))
 
 from mcp.server.fastmcp import FastMCP
 from inkscape_tools import InkscapeTools
