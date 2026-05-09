@@ -75,12 +75,12 @@ def install_dependencies(src_dir: Path, temp_dir: Path) -> None:
     lib_dir = temp_dir / "server" / "lib"
     lib_dir.mkdir(parents=True, exist_ok=True)
     
-    # Install dependencies using pip
+    # Install dependencies (including transitive deps) into server/lib/
+    # so the DXT runs self-contained without relying on the user's site-packages.
     cmd = [
         sys.executable, "-m", "pip", "install",
         "-r", str(requirements_file),
         "--target", str(lib_dir),
-        "--no-deps",  # Don't install sub-dependencies to avoid conflicts
         "--upgrade"
     ]
     
@@ -249,11 +249,11 @@ def main():
             verbose=args.verbose
         )
         
-        print(f"\n🎉 Extension ready for distribution: {output_path}")
-        print(f"📦 Install in Claude Desktop by dragging this file to the Extensions window")
-        
+        print(f"\nExtension ready for distribution: {output_path}")
+        print(f"Install in Claude Desktop via Settings -> Extensions -> Advanced Settings -> Install Extension")
+
     except Exception as e:
-        print(f"\n❌ Build failed: {e}")
+        print(f"\nBuild failed: {e}")
         sys.exit(1)
 
 
