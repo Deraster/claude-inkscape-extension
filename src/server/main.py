@@ -60,10 +60,12 @@ def main():
         work_dir.mkdir(parents=True, exist_ok=True)
         logger.info(f"Using working directory: {work_dir}")
         
-        # Initialize the MCP server
+        # Initialize the MCP server.
+        # Note: FastMCP's `description` parameter was renamed to `instructions`
+        # in newer versions of the mcp SDK.
         mcp = FastMCP(
             name="Inkscape Vector Graphics Tools",
-            description="Convert images to SVG, create text-based graphics, and perform vector operations"
+            instructions="Convert images to SVG, create text-based graphics, and perform vector operations"
         )
         
         # Initialize Inkscape tools
